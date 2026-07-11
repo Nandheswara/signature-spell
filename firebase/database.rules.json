@@ -2,15 +2,15 @@
   "rules": {
     "products": {
       ".read": true,
-      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'admin@signaturespell.com' || auth.token.email === 'nandheswara21@gmail.com')"
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'admin@signaturespell.in' || auth.token.email === 'nandheswara21@gmail.com')"
     },
     "promo_codes": {
       ".read": true,
-      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'admin@signaturespell.com' || auth.token.email === 'nandheswara21@gmail.com')"
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'admin@signaturespell.in' || auth.token.email === 'nandheswara21@gmail.com')"
     },
     "fragrances": {
       ".read": true,
-      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'admin@signaturespell.com' || auth.token.email === 'nandheswara21@gmail.com')"
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'admin@signaturespell.in' || auth.token.email === 'nandheswara21@gmail.com')"
     },
     "product_reviews": {
       ".read": true,
@@ -18,47 +18,47 @@
     },
     "orders": {
       ".write": true,
-      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'admin@signaturespell.com' || auth.token.email === 'nandheswara21@gmail.com')",
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'admin@signaturespell.in' || auth.token.email === 'nandheswara21@gmail.com')",
       "$orderId": {
         ".read": true
       }
     },
     "adminUsers": {
       ".read": "auth != null",
-      ".write": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+      ".write": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.in' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
       ".indexOn": ["email", "active"]
     },
     "adminLogs": {
-      ".read": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+      ".read": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.in' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
       ".write": "auth != null",
       ".indexOn": ["timestamp", "action", "adminId"]
     },
     "systemSettings": {
       ".read": "auth != null",
-      ".write": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+      ".write": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.in' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
       "allowRegistration": {
         ".read": true
       }
     },
     "maintenanceMode": {
       ".read": true,
-      ".write": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+      ".write": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.in' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
     },
     "announcements": {
       ".read": "auth != null",
-      ".write": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+      ".write": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.in' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
     },
     "emailQueue": {
-      ".read": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+      ".read": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.in' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
       ".write": "auth != null"
     },
     "inventory": {
       ".read": true,
-      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'admin@signaturespell.com' || auth.token.email === 'nandheswara21@gmail.com')"
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'admin@signaturespell.in' || auth.token.email === 'nandheswara21@gmail.com')"
     },
     "users": {
-      ".read": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
-      ".write": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.com' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+      ".read": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.in' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+      ".write": "auth != null && (auth.token.email === 'nandheswara21@gmail.com' || auth.token.email === 'admin@signaturespell.in' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
       "$uid": {
         ".read": "auth.uid === $uid",
         ".write": "auth.uid === $uid",

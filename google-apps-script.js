@@ -23,7 +23,7 @@ const ADMIN_EMAILS = ["harido2580@gmail.com", "nandheswara21@gmail.com"];
 const BRAND_NAME = "Signature Spell";
 
 /** Reply-to address shown in notification emails */
-const BRAND_EMAIL = "hello@signaturespell.com";
+const BRAND_EMAIL = "hello@signaturespell.in";
 const STORE_BASE_URL = "https://signature-spell.com";
 const EMAIL_QUEUE_SHEET = "Email Queue";
 const EMAIL_EVENT_LOG_SHEET = "Email Event Logs";
@@ -679,7 +679,7 @@ function buildOrderCustomerEmailBody(payload, submittedAt) {
             <tr>
               <td style="background:#fafaf9;padding:20px 40px;border-top:1px solid #e7e5e4;text-align:center;">
                 <p style="margin:0 0 4px;font-size:11px;color:#78716c;">© 2026 Signature Spell Candles · All rights reserved</p>
-                <p style="margin:0;font-size:11px;color:#a8a29e;">Need help? Contact us at hello@signaturespell.com</p>
+                <p style="margin:0;font-size:11px;color:#a8a29e;">Need help? Contact us at hello@signaturespell.in</p>
               </td>
             </tr>
           </table>
@@ -761,7 +761,7 @@ function buildOrderStatusEmailBody(order, status) {
             <tr>
               <td style="background:#fafaf9;padding:20px 40px;border-top:1px solid #e7e5e4;text-align:center;">
                 <p style="margin:0 0 4px;font-size:11px;color:#78716c;">© 2026 Signature Spell Candles · All rights reserved</p>
-                <p style="margin:0;font-size:11px;color:#a8a29e;">Need help? Contact us at hello@signaturespell.com</p>
+                <p style="margin:0;font-size:11px;color:#a8a29e;">Need help? Contact us at hello@signaturespell.in</p>
               </td>
             </tr>
           </table>

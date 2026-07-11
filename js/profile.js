@@ -54,7 +54,7 @@ async function syncUserDbMetadata(user) {
       await userRef.set({
         email: user.email || "No Email",
         displayName: user.displayName || (user.email ? user.email.split("@")[0] : "User"),
-        role: (user.email && (user.email === "nandheswara21@gmail.com" || user.email === "admin@signaturespell.com")) ? "admin" : "user",
+        role: (user.email && (user.email === "nandheswara21@gmail.com" || user.email === "admin@signaturespell.in")) ? "admin" : "user",
         status: "active",
         createdAt: now,
         lastActive: now

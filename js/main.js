@@ -499,7 +499,7 @@ function tryInitFirebase() {
       // Auto listen to Auth changes
       auth.onAuthStateChanged(async (user) => {
         if (user) {
-          let isAdmin = user.email ? (user.email === "admin@signaturespell.com" || user.email === "nandheswara21@gmail.com" || user.email.startsWith("admin")) : false;
+          let isAdmin = user.email ? (user.email === "admin@signaturespell.in" || user.email === "nandheswara21@gmail.com" || user.email.startsWith("admin")) : false;
           let safeEmail = user.email || "No Email";
           let safeName = user.displayName || (user.email ? user.email.split("@")[0] : "User");
           UserSession.set({

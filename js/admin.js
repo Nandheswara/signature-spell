@@ -64,7 +64,7 @@ function initAdminConsole() {
 }
 
 async function verifyAdminRole(user) {
-  if (user.email === "nandheswara21@gmail.com" || user.email === "admin@signaturespell.com") {
+  if (user.email === "nandheswara21@gmail.com" || user.email === "admin@signaturespell.in") {
     return true;
   }
   try {
@@ -210,7 +210,7 @@ function loadAdminManagers() {
     let html = "";
     for (let key in managers) {
       const m = managers[key];
-      const isPrimary = m.email === "nandheswara21@gmail.com" || m.email === "admin@signaturespell.com";
+      const isPrimary = m.email === "nandheswara21@gmail.com" || m.email === "admin@signaturespell.in";
       const matchUser = allUsers.find(u => u.email === m.email);
       const displayName = matchUser ? matchUser.displayName : "";
       

@@ -105,7 +105,7 @@
   }
 
   async function checkIsAdmin(user) {
-    if (user.email === "nandheswara21@gmail.com" || user.email === "admin@signaturespell.com") {
+    if (user.email === "nandheswara21@gmail.com" || user.email === "admin@signaturespell.in") {
       return true;
     }
     try {

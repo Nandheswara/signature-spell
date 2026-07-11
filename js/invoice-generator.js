@@ -170,7 +170,7 @@
                 Bangalore, Karnataka, 560038, India<br>
                 <strong>CIN:</strong> U74999KA2023PTC178122<br>
                 <strong>GSTIN:</strong> 29AAXCS8108G1ZN<br>
-                <strong>Email:</strong> hello@signaturespell.com
+                <strong>Email:</strong> hello@signaturespell.in
               </td>
               <td style="width: 50%; vertical-align: top; text-align: right; font-size: 12px; line-height: 18px; color: #57534e;">
                 <strong style="font-size: 13px; color: #1c1917; display: block; margin-bottom: 5px;">Invoice Details:</strong>
