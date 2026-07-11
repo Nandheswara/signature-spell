@@ -6,4 +6,4 @@ Disallow: /checkout.html
 Disallow: /profile.html
 Disallow: /orders.html
 
-Sitemap: https://signaturespell.com/sitemap.xml
+Sitemap: https://signaturespell.in/sitemap.xml
