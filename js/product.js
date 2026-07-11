@@ -37,8 +37,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const pageTitle = `${product.name} | Signature Spell`;
     document.title = pageTitle;
 
-    const pageUrl = `https://signaturespell.com/product.html?id=${product.id}`;
-    const productImgUrl = product.image.startsWith('http') ? product.image : `https://signaturespell.com/${product.image}`;
+    const pageUrl = `https://signaturespell.in/product.html?id=${product.id}`;
+    const productImgUrl = product.image.startsWith('http') ? product.image : `https://signaturespell.in/${product.image}`;
     const seoDesc = `${product.description} Scent notes: Top: ${product.notes.top}, Heart: ${product.notes.heart}, Base: ${product.notes.base}. Burn time: ${product.burnTime}.`;
 
     // Dynamic Description
