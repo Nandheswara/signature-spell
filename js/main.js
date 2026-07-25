@@ -1108,7 +1108,7 @@ function createProductCardHTML(product) {
       </button>
       <a href="product.html?id=${product.id}">
         <div class="product-img-wrap">
-          <img src="${product.image}" alt="${product.name}" loading="lazy">
+          <img src="${product.image}" alt="${product.name} - Premium Fragrance Candle Gift Item" loading="lazy">
           ${product.id === 8 ? '<span class="product-label">Luxe</span>' : ''}
           ${product.id === 1 ? '<span class="product-label">Popular</span>' : ''}
         </div>

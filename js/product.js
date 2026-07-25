@@ -34,12 +34,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (productBreadcrumb) productBreadcrumb.textContent = product.name;
 
     // --- DYNAMIC SEO META UPDATES ---
-    const pageTitle = `${product.name} | Signature Spell`;
+    const pageTitle = `${product.name} - Premium Fragrance Candle & Gift Item | Signature Spell`;
     document.title = pageTitle;
 
     const pageUrl = `https://signaturespell.in/product.html?id=${product.id}`;
     const productImgUrl = product.image.startsWith('http') ? product.image : `https://signaturespell.in/${product.image}`;
-    const seoDesc = `${product.description} Scent notes: Top: ${product.notes.top}, Heart: ${product.notes.heart}, Base: ${product.notes.base}. Burn time: ${product.burnTime}.`;
+    const seoDesc = `${product.description} Scent notes: Top: ${product.notes.top}, Heart: ${product.notes.heart}, Base: ${product.notes.base}. Burn time: ${product.burnTime}. Premium handcrafted soy fragrance candle gift item.`;
 
     // Dynamic Description
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -141,10 +141,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // Gallery image loads
     const mainImg = document.getElementById("main-product-img");
     const thumbStrip = document.querySelector(".thumbnail-strip");
-    if (mainImg) mainImg.src = product.image;
+    if (mainImg) {
+      mainImg.src = product.image;
+      mainImg.alt = `${product.name} - Hand-Poured Soy Fragrance Candle & Luxury Gift Item`;
+    }
     if (thumbStrip) {
       thumbStrip.innerHTML = `
-        <div class="thumbnail active" onclick="swapMainImage('${product.image}', this)"><img src="${product.image}" alt="${product.name}"></div>
+        <div class="thumbnail active" onclick="swapMainImage('${product.image}', this)"><img src="${product.image}" alt="${product.name} Fragrance Candle Gift Detail"></div>
       `;
     }
     
@@ -279,6 +282,10 @@ window.swapMainImage = function(src, thumbElement) {
   const mainImg = document.getElementById("main-product-img");
   if (mainImg) {
     mainImg.src = src;
+    const thumbImg = thumbElement.querySelector("img");
+    if (thumbImg) {
+      mainImg.alt = thumbImg.alt;
+    }
     const thumbs = document.querySelectorAll(".thumbnail");
     thumbs.forEach(t => t.classList.remove("active"));
     thumbElement.classList.add("active");

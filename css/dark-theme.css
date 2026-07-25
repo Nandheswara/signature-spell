@@ -273,6 +273,16 @@
   border: 1px solid var(--theme-border);
   color: var(--theme-text-primary);
   box-shadow: var(--theme-shadow-luxury);
+}[data-theme="dark"] .auth-modal .form-group input,
+[data-theme="dark"] .auth-modal .form-group select {
+  background-color: var(--theme-bg-nested);
+  color: var(--theme-text-primary);
+  border: 1px solid var(--theme-border);
+}[data-theme="dark"] .auth-modal .form-group input:focus,
+[data-theme="dark"] .auth-modal .form-group select:focus {
+  background-color: var(--theme-bg);
+  color: var(--theme-text-primary);
+  border-color: var(--color-gold);
 }[data-theme="dark"] .modal-close {
   color: var(--theme-text-secondary);
 }[data-theme="dark"] .modal-close:hover {
