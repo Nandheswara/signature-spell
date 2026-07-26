@@ -173,26 +173,12 @@
           
           <!-- Payment Details Section -->
           <div class="checkout-section">
-            <h3>Payment Details</h3>
-            
-            <div class="form-group">
-              <label for="card-name">Name on Card</label>
-              <input type="text" id="card-name" required placeholder="E.g., John Doe">
-            </div>
-            
-            <div class="form-group">
-              <label for="card-number">Credit/Debit Card Number</label>
-              <input type="text" id="card-number" pattern="\d{16}" title="16-digit card number" required placeholder="1234 5678 1234 5678">
-            </div>
-            
-            <div class="form-group-row">
-              <div class="form-group">
-                <label for="card-expiry">Expiration Date</label>
-                <input type="text" id="card-expiry" required placeholder="MM / YY">
-              </div>
-              <div class="form-group">
-                <label for="card-cvv">CVV</label>
-                <input type="password" id="card-cvv" pattern="\d{3,4}" title="3 or 4-digit code" required placeholder="***">
+            <h3>Payment Method</h3>
+            <div class="secure-payment-badge" style="display: flex; align-items: center; gap: 12px; padding: 16px; background-color: var(--color-cream-dark, #f5f2eb); border-radius: 8px; border: 1px solid var(--color-light-gray, #e0dcd3); margin-top: 15px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#bfa374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <div>
+                <strong style="display: block; font-family: var(--font-display); font-size: 0.95rem; color: var(--color-dark);">Secure Online Payment</strong>
+                <span style="font-size: 0.8rem; color: var(--color-muted-gray);">UPI, Cards, Netbanking, and Wallets are processed securely via Razorpay.</span>
               </div>
             </div>
           </div>
@@ -338,6 +324,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
+  <!-- Razorpay SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
   <!-- Core JavaScript -->
   <script src="js/ui-components.js"></script>

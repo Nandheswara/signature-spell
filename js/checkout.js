@@ -274,13 +274,18 @@ document.addEventListener("DOMContentLoaded", () => {
         status: "Confirmed"
       };
 
+      console.log("Form submit triggered. Order object created:", newOrderObj);
+
+      // Scroll to the top of the page immediately so the payment modal is in the active viewport
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
       // Disable submit button & show processing text
       const submitBtn = checkoutForm.querySelector('button[type="submit"]');
       let originalBtnText = "";
       if (submitBtn) {
         originalBtnText = submitBtn.innerHTML;
         submitBtn.disabled = true;
-        submitBtn.innerHTML = "Processing Order...";
+        submitBtn.innerHTML = "Processing Payment...";
       }
 
       const proceedToReceipt = () => {
@@ -300,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
           message: `Your order ${orderId} has been placed successfully.`,
           link: `order-tracking.html?orderId=${encodeURIComponent(orderId)}`,
           orderId: orderId,
-          status: "Confirmed"
+          status: "Paid"
         }).catch(() => {});
       };
 
@@ -321,20 +326,89 @@ document.addEventListener("DOMContentLoaded", () => {
           console.error("Google Apps Script order notification failed:", err);
         });
       };
-      
-      if (typeof isFirebaseInitialized !== "undefined" && isFirebaseInitialized) {
-        db.ref("orders/" + orderId).set(newOrderObj)
-          .then(() => sendOrderNotification())
-          .then(() => sendWebsiteOrderNotification())
-          .then(proceedToReceipt)
-          .catch(err => {
-            console.error("Firebase order save failed", err);
-            if (typeof OrderDb !== "undefined") OrderDb.add(newOrderObj);
-            sendOrderNotification().then(() => sendWebsiteOrderNotification()).then(proceedToReceipt);
-          });
-      } else {
-        if (typeof OrderDb !== "undefined") OrderDb.add(newOrderObj);
-        sendOrderNotification().then(() => sendWebsiteOrderNotification()).then(proceedToReceipt);
+
+      const completeOrderPlacement = (paymentId) => {
+        newOrderObj.paymentId = paymentId;
+        newOrderObj.status = "Paid";
+        
+        if (typeof isFirebaseInitialized !== "undefined" && isFirebaseInitialized) {
+          db.ref("orders/" + orderId).set(newOrderObj)
+            .then(() => sendOrderNotification())
+            .then(() => sendWebsiteOrderNotification())
+            .then(proceedToReceipt)
+            .catch(err => {
+              console.error("Firebase order save failed", err);
+              if (typeof OrderDb !== "undefined") OrderDb.add(newOrderObj);
+              sendOrderNotification().then(() => sendWebsiteOrderNotification()).then(proceedToReceipt);
+            });
+        } else {
+          if (typeof OrderDb !== "undefined") OrderDb.add(newOrderObj);
+          sendOrderNotification().then(() => sendWebsiteOrderNotification()).then(proceedToReceipt);
+        }
+      };
+
+      const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+      const razorpayKey = isLocal ? "rzp_test_TI2oxrIOEy2Mrf" : "rzp_live_TI2bl2qZG3yAC0";
+
+      // Configure Razorpay Options
+      const options = {
+        key: razorpayKey,
+        amount: Math.round(total * 100), // Amount in paise
+        currency: "INR",
+        name: "Signature Spell",
+        description: `Order Payment for ${orderId}`,
+        image: "https://signaturespell.in/assets/favicon.svg",
+        handler: function (response) {
+          console.log("Razorpay payment success callback response:", response);
+          if (response.razorpay_payment_id) {
+            completeOrderPlacement(response.razorpay_payment_id);
+          } else {
+            alert("Payment completed but no payment ID received.");
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalBtnText;
+            }
+          }
+        },
+        prefill: {
+          name: `${first} ${last}`,
+          email: email,
+          contact: phone
+        },
+        notes: {
+          order_id: orderId,
+          shipping_address: `${address}, ${city}, Pin - ${zip}`
+        },
+        theme: {
+          color: "#bfa374" // Gold color matching luxury theme
+        },
+        modal: {
+          ondismiss: function() {
+            console.log("Razorpay payment modal closed by customer.");
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalBtnText;
+            }
+          }
+        }
+      };
+
+      console.log("Razorpay Options configured:", options);
+
+      try {
+        if (typeof Razorpay === "undefined") {
+          throw new Error("Razorpay SDK is not loaded.");
+        }
+        console.log("Initializing and opening Razorpay...");
+        const rzp = new Razorpay(options);
+        rzp.open();
+      } catch (err) {
+        console.error("Failed to open Razorpay:", err);
+        alert("Payment gateway failed to load. Please check your internet connection or try again.");
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnText;
+        }
       }
     });
   }
