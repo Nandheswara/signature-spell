@@ -35,9 +35,48 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof PRODUCTS === "undefined") return;
     let filtered = PRODUCTS;
     
-    // 1. Search Query Match
+    // 1. Search Query Match with Relevance Scoring
     if (activeSearch) {
-      filtered = PRODUCTS.filter(p => p.name.toLowerCase().includes(activeSearch.toLowerCase()) || p.description.toLowerCase().includes(activeSearch.toLowerCase()));
+      const query = activeSearch.toLowerCase().trim();
+      const scoredProducts = PRODUCTS.map(p => {
+        let score = 0;
+        const name = (p.name || "").toLowerCase();
+        const desc = (p.description || "").toLowerCase();
+        const category = (p.category || "").toLowerCase();
+        const topNote = (p.notes && p.notes.top || "").toLowerCase();
+        const heartNote = (p.notes && p.notes.heart || "").toLowerCase();
+        const baseNote = (p.notes && p.notes.base || "").toLowerCase();
+        const waxType = (p.waxType || "").toLowerCase();
+
+        // Primary relevance: Exact name match or query containing name
+        if (name.includes(query)) score += 15;
+        // Split query into words to match individual terms (e.g. "soy candle")
+        query.split(/\s+/).forEach(word => {
+          if (word.length > 2) {
+            if (name.includes(word)) score += 5;
+            if (category.includes(word)) score += 4;
+            if (waxType.includes(word)) score += 4;
+            if (topNote.includes(word) || heartNote.includes(word) || baseNote.includes(word)) score += 3;
+            if (desc.includes(word)) score += 1;
+          }
+        });
+
+        // Exact category or waxType match
+        if (category.includes(query)) score += 10;
+        if (waxType.includes(query)) score += 8;
+
+        // Scent note matches
+        if (topNote.includes(query) || heartNote.includes(query) || baseNote.includes(query)) score += 6;
+
+        // Description matches
+        if (desc.includes(query)) score += 2;
+
+        return { product: p, score: score };
+      }).filter(item => item.score > 0);
+
+      // Sort by relevance score descending
+      scoredProducts.sort((a, b) => b.score - a.score);
+      filtered = scoredProducts.map(item => item.product);
     }
     
     // 2. Category/Wishlist Filter
