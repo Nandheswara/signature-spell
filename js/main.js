@@ -115,12 +115,14 @@ const DEFAULT_PRODUCTS = [
 // Product Loading Utilities (fallback localStorage)
 const ProductDb = {
   get: function() {
-    let stored = localStorage.getItem("signature_spell_products");
-    if (!stored) {
-      localStorage.setItem("signature_spell_products", JSON.stringify(DEFAULT_PRODUCTS));
-      return DEFAULT_PRODUCTS;
-    }
     try {
+      let stored = localStorage.getItem("signature_spell_products");
+      if (!stored) {
+        try {
+          localStorage.setItem("signature_spell_products", JSON.stringify(DEFAULT_PRODUCTS));
+        } catch (e) {}
+        return DEFAULT_PRODUCTS;
+      }
       const parsed = JSON.parse(stored);
       if (Array.isArray(parsed)) {
         return parsed.filter(p => p !== null && typeof p === "object" && p.id && p.name);
@@ -132,7 +134,9 @@ const ProductDb = {
   },
   save: function(list) {
     PRODUCTS = list;
-    localStorage.setItem("signature_spell_products", JSON.stringify(list));
+    try {
+      localStorage.setItem("signature_spell_products", JSON.stringify(list));
+    } catch (e) {}
     document.dispatchEvent(new CustomEvent("productsUpdated"));
   },
   add: function(product) {

@@ -102,15 +102,23 @@
     <link rel="stylesheet" href="css/dark-theme.css" id="theme-dark" disabled />
     <script>
       (function () {
-        const savedTheme =
-          localStorage.getItem("theme") ||
-          (window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light");
-        document.documentElement.setAttribute("data-theme", savedTheme);
-        document.documentElement.setAttribute("data-bs-theme", savedTheme);
-        document.getElementById("theme-light").disabled = savedTheme === "dark";
-        document.getElementById("theme-dark").disabled = savedTheme === "light";
+        try {
+          let savedTheme = "light";
+          try {
+            savedTheme = localStorage.getItem("theme");
+          } catch (e) {}
+          if (!savedTheme) {
+            savedTheme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+          }
+          document.documentElement.setAttribute("data-theme", savedTheme);
+          document.documentElement.setAttribute("data-bs-theme", savedTheme);
+          const lTheme = document.getElementById("theme-light");
+          const dTheme = document.getElementById("theme-dark");
+          if (lTheme) lTheme.disabled = savedTheme === "dark";
+          if (dTheme) dTheme.disabled = savedTheme === "light";
+        } catch (e) {
+          console.error("Theme init error", e);
+        }
       })();
     </script>
     <script src="js/theme.js" defer></script>
