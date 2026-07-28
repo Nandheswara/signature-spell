@@ -7,9 +7,10 @@ document.addEventListener("DOMContentLoaded", () => {
   let productId = parseInt(urlParams.get("id"));
   if (productId) {
     sessionStorage.setItem("selected_product_id", productId);
-    window.history.replaceState({}, document.title, window.location.pathname);
   } else {
     productId = parseInt(sessionStorage.getItem("selected_product_id")) || 1;
+    const newUrl = `${window.location.pathname}?id=${productId}`;
+    window.history.replaceState({}, document.title, newUrl);
   }
 
   function renderProduct() {

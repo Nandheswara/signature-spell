@@ -1193,33 +1193,6 @@ document.addEventListener("click", function(e) {
   
   const href = anchor.getAttribute("href");
   if (!href) return;
-  
-  // Intercept product.html?id=...
-  const productMatch = href.match(/product\.html\?id=(\d+)/);
-  if (productMatch) {
-    e.preventDefault();
-    sessionStorage.setItem("selected_product_id", productMatch[1]);
-    window.location.href = "product.html";
-    return;
-  }
-  
-  // Intercept order-tracking.html?orderId=...
-  const trackingMatch = href.match(/order-tracking\.html\?orderId=([^&]+)/);
-  if (trackingMatch) {
-    e.preventDefault();
-    sessionStorage.setItem("selected_order_id", trackingMatch[1]);
-    window.location.href = "order-tracking.html";
-    return;
-  }
-
-  // Intercept shop.html?filter=...
-  const shopFilterMatch = href.match(/shop\.html\?filter=([^&]+)/);
-  if (shopFilterMatch) {
-    e.preventDefault();
-    sessionStorage.setItem("selected_shop_filter", shopFilterMatch[1]);
-    window.location.href = "shop.html";
-    return;
-  }
 
   // If clicking on shop.html with no parameters, clear the shop filter
   if (href === "shop.html" || href.endsWith("/shop.html")) {
